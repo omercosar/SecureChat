@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SecureChat.Client/SecureChat.Client.csproj" />
+    <Project Path="src/SecureChat.Core/SecureChat.Core.csproj" />
+    <Project Path="src/SecureChat.Server/SecureChat.Server.csproj" />
+  </Folder>
+</Solution>
