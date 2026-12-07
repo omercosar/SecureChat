@@ -8,17 +8,40 @@ var listener = new TcpListener(IPAddress.Loopback, Port);
 listener.Start();
 Console.WriteLine($"Sunucu {Port} portunda dinliyor...");
 
-using TcpClient client = await listener.AcceptTcpClientAsync();
-Console.WriteLine($"İstemci bağlandı: {client.Client.RemoteEndPoint}");
+int nextId= 0;
 
-using NetworkStream stream = client.GetStream();
-using var reader = new StreamReader(stream, new UTF8Encoding(false));
-
-string? line;
-while ((line = await reader.ReadLineAsync()) is not null)
+while (true)
 {
-    Console.WriteLine($"İstemci: {line}");
+    TcpClient client = await   listener.AcceptTcpClientAsync();
+    int id = ++nextId;
+    _ =HandleClientAsync(client, id);
 }
 
-Console.WriteLine("İstemci bağlantıyı kapattı.");
-listener.Stop();
+async Task HandleClientAsync(TcpClient client, int id)
+{
+    using (client)
+    {
+        Console.WriteLine($"kullanıcı{id} bağlandı: {client.Client.RemoteEndPoint}");
+
+
+        using NetworkStream stream = client.GetStream();
+        using var reader = new StreamReader(stream, new UTF8Encoding(false));
+
+        try
+        {
+            string? line;
+            while((line = await reader.ReadLineAsync())is not null)
+            {
+                Console.WriteLine($"Kullanıcı{id}: {line}");
+            }
+        }
+            
+                catch (IOException)
+                {
+            
+        }
+                Console.WriteLine($"Kullanıcı{id} ayrıldı.");
+            
+        
+    }
+}
