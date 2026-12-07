@@ -10,7 +10,25 @@ Console.WriteLine("Sunucuya bağlanıldı. Mesaj yaz (çıkmak için boş satır
 
 using NetworkStream stream = client.GetStream();
 using var writer = new StreamWriter(stream, new UTF8Encoding(false)) { AutoFlush = true };
+var reader = new StreamReader(stream, new UTF8Encoding(false));
 
+_ =Task.Run(async()=>
+{
+    try
+    {
+        string? incoming;
+        while ((incoming= await reader.ReadLineAsync())is not null)
+        {
+            Console.WriteLine(incoming);
+        }
+        Console.WriteLine("Sunucu bağlantıyı kapattı.");
+
+    }
+    catch (Exception ex) when (ex is IOException or ObjectDisposedException)
+    {
+        
+    }
+});
 while (true)
 {
     string? line = Console.ReadLine();

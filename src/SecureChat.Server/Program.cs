@@ -26,9 +26,13 @@ async Task HandleClientAsync(TcpClient client, int id)
 
         using NetworkStream stream = client.GetStream();
         using var reader = new StreamReader(stream, new UTF8Encoding(false));
+        using var writer = new StreamWriter(stream, new UTF8Encoding(false)) {AutoFlush = true};
+
+        
 
         try
         {
+            await writer.WriteLineAsync($"Hoş geldin, Kullanıcı{id}!");
             string? line;
             while((line = await reader.ReadLineAsync())is not null)
             {
